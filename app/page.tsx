@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-
+import { createClient } from "@/lib/supabase/server";
 const products = [
   {
     name: "Wireless Studio Headphones",
@@ -62,8 +62,12 @@ function Brand({ light = false }: { light?: boolean }) {
     </Link>
   );
 }
+export const instant = false;
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
   return (
     <main className="min-h-screen bg-white text-slate-900">
 
@@ -79,14 +83,41 @@ export default function Home() {
             <a href="#about" className="hover:text-blue-700">About</a>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <Link href="/auth/login" className="hidden text-xs font-bold text-slate-700 hover:text-blue-700 sm:block">
-              Sign in
-            </Link>
-            <Link href="/auth/sign-up" className="flex items-center gap-3 bg-[#101a2e] px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-blue-700">
-              Get started <Arrow />
-            </Link>
-          </div>
+          <div className="flex items-center gap-3">
+  {user ? (
+    <>
+      <Link
+        href="/protected"
+        className="text-xs font-bold text-blue-700 hover:text-blue-900"
+      >
+        Dashboard
+      </Link>
+
+      <Link
+        href="/sell"
+        className="flex items-center gap-3 bg-blue-600 px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-blue-700"
+      >
+        Sell a product <Arrow />
+      </Link>
+    </>
+  ) : (
+    <>
+      <Link
+        href="/auth/login"
+        className="text-xs font-bold text-slate-700 hover:text-blue-700"
+      >
+        Sign in
+      </Link>
+
+      <Link
+        href="/auth/sign-up"
+        className="flex items-center gap-3 bg-[#101a2e] px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-blue-700"
+      >
+        Get started <Arrow />
+      </Link>
+    </>
+  )}
+</div>
         </div>
       </header>
 
