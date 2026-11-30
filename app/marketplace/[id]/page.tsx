@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 type ProductPageProps = {
   params: Promise<{ id: string }>;
 };

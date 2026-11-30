@@ -344,7 +344,7 @@ export default function Home() {
           </div>
         </div>
         <div className="border-t border-white/10 px-5 py-6 text-center text-[10px] text-slate-600">
-          © {new Date().getFullYear()} CampusTrade Ghana. All rights reserved.
+          © 2026 CampusTrade Ghana. All rights reserved.
         </div>
       </footer>
     </main>
