@@ -362,8 +362,9 @@ export default async function Home() {
             <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white">Platform</h3>
             <div className="mt-6 flex flex-col gap-4 text-xs">
               <Link href="/marketplace" className="hover:text-white">Marketplace</Link>
-              <a href="#categories" className="hover:text-white">Categories</a>
-              <a href="#about" className="hover:text-white">About CampusTrade</a>
+<a href="#categories" className="hover:text-white">Categories</a>
+<a href="#about" className="hover:text-white">About CampusTrade</a>
+<Link href="/guidelines" className="hover:text-white">Marketplace Guidelines</Link>
             </div>
           </div>
           <div>
