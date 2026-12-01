@@ -35,7 +35,8 @@ export default function MarketplacePage() {
   const [activeCategory, setActiveCategory] = useState("All Products");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+const [accountName, setAccountName] = useState<string | null>(null);
+const [authChecked, setAuthChecked] = useState(false);
   useEffect(() => {
     async function loadProducts() {
       const supabase = createClient();
@@ -56,7 +57,35 @@ export default function MarketplacePage() {
 
     loadProducts();
   }, []);
+useEffect(() => {
+  async function loadAccount() {
+    const supabase = createClient();
 
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setAccountName(null);
+      setAuthChecked(true);
+      return;
+    }
+
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("full_name")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    setAccountName(
+      profile?.full_name || user.email || "My Account"
+    );
+
+    setAuthChecked(true);
+  }
+
+  loadAccount();
+}, []);
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const matchesCategory =
@@ -93,20 +122,52 @@ export default function MarketplacePage() {
             <a href="#categories" className="hover:text-blue-600">Categories</a>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/auth/login"
-              className="hidden text-sm font-semibold sm:block"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/sell"
-              className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              Sell a product
-            </Link>
-          </div>
+          
+<div className="flex items-center gap-3">
+  {authChecked && (
+    accountName ? (
+      <>
+        <Link
+          href="/protected"
+          className="text-sm font-semibold text-slate-700 transition hover:text-blue-700"
+        >
+          {accountName}
+        </Link>
+
+        <Link
+          href="/protected"
+          className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          Dashboard
+        </Link>
+
+        <Link
+          href="/sell"
+          className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          Sell a product
+        </Link>
+      </>
+    ) : (
+      <>
+        <Link
+          href="/auth/login"
+          className="hidden text-sm font-semibold sm:block"
+        >
+          Sign in
+        </Link>
+
+        <Link
+          href="/sell"
+          className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          Sell a product
+        </Link>
+      </>
+    )
+  )}
+</div>
+
         </div>
       </header>
 
