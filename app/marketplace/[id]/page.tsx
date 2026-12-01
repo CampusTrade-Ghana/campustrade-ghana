@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-
+import ReportButton from "./report-button";
 export const instant = false;
 
 type ProductPageProps = {
@@ -128,6 +128,10 @@ export default async function ProductDetailsPage({
             >
               Continue shopping
             </Link>
+            <ReportButton
+  productId={String(product.id)}
+  sellerId={product.seller_id ?? null}
+/>
           </div>
         </div>
       </div>
